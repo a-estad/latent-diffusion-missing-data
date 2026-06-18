@@ -1,0 +1,44 @@
+model:
+  _target_: src.models.diffputer.EMDiffPuter
+  network:
+    _target_: src.networks.ddpm_pp.DDPMpp
+    nf: 48
+    ch_mult: [1, 2, 4]
+    num_res_blocks: 3
+    attn_resolutions: []
+    dropout: 0.1
+    resamp_with_conv: true
+    num_groups: 16
+    in_channels: 1
+    out_channels: 1
+    centered: false
+  hid_dim: 784
+  T: 50
+  P_mean: -1.2
+  P_std: 1.2
+  sigma_data: 0.5
+
+  EM_steps: 5
+  epochs_per_step: 50
+  impute_args:
+    num_steps: 50
+    nsamples: 5
+    N: 1
+    return_mean: true
+  m_patience: 5
+  reset_between_steps: true
+
+dataset:
+  data_path: data
+  missing_mechanism: mcar
+  missing_rate: 0.5
+
+training:
+  batch_size: 256
+  lr: 2.0e-4
+  device: cuda
+  seed: 42
+  save_model: true
+
+name: diffputer_mr_${percent:${experiment.dataset.missing_rate}}
+folder: output/experiments/diffputer

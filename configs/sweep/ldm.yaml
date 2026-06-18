@@ -1,0 +1,68 @@
+model:
+  _target_: src.models.ldm.LatentDiffusionModel
+  autoencoder_path: output/experiments/beta_vaes/beta_vae_mr_50%
+  image_size: 28
+  diffusion_model:
+    network:
+      _target_: src.networks.ddpm_pp.DDPMpp
+      nf: 32
+      ch_mult: [1, 2]
+      num_res_blocks: 1
+      attn_resolutions: []
+      dropout: 0.1
+      resamp_with_conv: true
+      num_groups: 16
+      in_channels: 2
+      out_channels: 2
+      centered: false
+    sde:
+      _target_: src.sdes.vp_sde.VariancePreservingSDE
+      beta_min: 0.1
+      beta_max: 20.0
+    _target_: src.models.score_based_ddpm.ScoreBasedDDPM
+    tau: 1.0e-03
+    T: 1000
+
+dataset:
+  data_path: data
+  missing_mechanism: none
+
+training:
+  batch_size: 256
+  epochs: 50
+  lr: 1.0e-03
+  device: cuda
+  seed: 42
+  log_batch_freq: 0
+  checkpoint_freq: 0
+  save_model: true
+
+sweep:
+  model_type: diffusion
+  n_trials: 30
+  num_samples: 10000
+  sampling_strategy: sde
+  classifier_path: output/experiments/classifier
+  is_target: 10.0
+  parameters:
+    training.lr:
+      type: float
+      low: 1.0e-5
+      high: 1.0e-3
+      log: true
+    model.diffusion_model.network.nf:
+      type: categorical
+      choices: [32, 48, 64]
+    model.diffusion_model.network.num_res_blocks:
+      type: categorical
+      choices: [1, 2, 3]
+    model.diffusion_model.network.attn_resolutions:
+      type: categorical
+      choices: [[], [7], [7, 3]]
+    model.diffusion_model.network.dropout:
+      type: float
+      low: 0.0
+      high: 0.3
+
+name: ldm
+folder: output/sweeps

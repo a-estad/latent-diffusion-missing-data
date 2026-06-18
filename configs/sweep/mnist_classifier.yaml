@@ -1,0 +1,50 @@
+model:
+  _target_: src.models.mnist_classifier.MNISTClassifier
+  conv1_channels: 32
+  conv2_channels: 64
+  fc_dim: 64
+
+dataset:
+  data_path: data
+  missing_mechanism: none
+
+training:
+  batch_size: 256
+  epochs: 50
+  patience: 5
+  lr: 0.001
+  weight_decay: 1e-5
+  device: cuda
+  seed: 42
+  log_batch_freq: 100
+  save_model: false
+
+sweep:
+  model_type: classifier
+  n_trials: 20
+  parameters:
+    training.lr:
+      type: float
+      low: 1.0e-4
+      high: 1.0e-2
+      log: true
+    training.weight_decay:
+      type: float
+      low: 1.0e-6
+      high: 1.0e-3
+      log: true
+    training.batch_size:
+      type: categorical
+      choices: [64, 128, 256]
+    model.conv1_channels:
+      type: categorical
+      choices: [16, 32, 64]
+    model.conv2_channels:
+      type: categorical
+      choices: [32, 64, 128]
+    model.fc_dim:
+      type: categorical
+      choices: [32, 64, 128, 256]
+
+name: mnist_classifier
+folder: output/sweeps/

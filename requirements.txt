@@ -1,0 +1,9 @@
+hydra-core
+matplotlib
+numpy
+omegaconf
+optuna
+scipy
+torch
+torchvision
+tqdm

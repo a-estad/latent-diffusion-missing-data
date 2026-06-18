@@ -1,0 +1,7 @@
+__pycache__/
+.vscode/
+.venv/
+logs/
+data/
+output/
+*.out

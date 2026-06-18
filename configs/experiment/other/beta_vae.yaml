@@ -1,0 +1,33 @@
+model:
+  _target_: src.models.beta_vae.BetaVAE
+  embed_dim: 2
+  kl_weight: 1e-6
+  ddconfig:
+    double_z: true
+    z_channels: 2 # should match embed_dim
+    resolution: 28
+    in_channels: 1
+    out_ch: 1
+    ch: 32
+    ch_mult: [1, 2, 4] # 28 -> 14 -> 7
+    num_groups: 2 # must divide evenly into channel counts
+    num_res_blocks: 2
+    attn_resolutions: []
+    dropout: 0.0
+
+dataset:
+  data_path: data
+  missing_mechanism: mcar
+  missing_rate: 0.5
+
+training:
+  batch_size: 256
+  epochs: 25
+  lr: 0.001
+  device: cuda
+  seed: 42
+  log_batch_freq: 100
+  checkpoint_freq: 0
+
+name: beta_vae_mr_${percent:${experiment.dataset.missing_rate}}
+folder: output/experiments/beta_vaes

@@ -1,0 +1,22 @@
+model:
+  _target_: src.models.mnist_classifier.MNISTClassifier
+  conv1_channels: 32
+  conv2_channels: 64
+  fc_dim: 64
+
+dataset:
+  data_path: data
+  missing_mechanism: none
+
+training:
+  batch_size: 256
+  epochs: 50
+  patience: 5
+  lr: 0.001
+  weight_decay: 1e-5
+  device: cuda
+  seed: 42
+  log_batch_freq: 100
+
+name: mnist_classifier
+folder: output/experiments/classifier

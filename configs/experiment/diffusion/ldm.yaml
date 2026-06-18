@@ -1,0 +1,42 @@
+model:
+  _target_: src.models.ldm.LatentDiffusionModel
+  autoencoder_path: output/experiments/beta_vaes/beta_vae_mr_50%
+  image_size: 28
+  diffusion_model:
+    network:
+      _target_: src.networks.ddpm_pp.DDPMpp
+      nf: 64
+      ch_mult: [1, 2]
+      num_res_blocks: 2
+      attn_resolutions: [7]
+      dropout: 0.07694968429126323
+      resamp_with_conv: true
+      num_groups: 16
+      in_channels: 2
+      out_channels: 2
+      centered: false
+    sde:
+      _target_: src.sdes.vp_sde.VariancePreservingSDE
+      beta_min: 0.1
+      beta_max: 20.0
+    _target_: src.models.score_based_ddpm.ScoreBasedDDPM
+    tau: 1.0e-03
+    T: 1000
+
+dataset:
+  data_path: data
+  missing_mechanism: mcar
+  missing_rate: 0.5
+
+training:
+  batch_size: 256
+  epochs: 50
+  lr: 9.048901909097394e-05
+  device: cuda
+  seed: 42
+  log_batch_freq: 0
+  checkpoint_freq: 0
+  save_model: true
+
+name: ldm_mr_${percent:${experiment.dataset.missing_rate}}
+folder: output/experiments/ldm
