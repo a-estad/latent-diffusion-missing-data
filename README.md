@@ -63,12 +63,6 @@ computed on the imputed images with observed entries restored from the originals
 python -m src.scripts.sweep +sweep=ddpm # or +sweep=ldm, +sweep=mnist_classifier
 ```
 
-## Reproducing the figures
-
-Pre-computed metrics are in `notebooks/results_data/`. Open
-`notebooks/results.ipynb` (sample quality) and `notebooks/imputation.ipynb`
-(imputation) and run from the repository root.
-
 ## Citation
 
 If you use this code, please cite the paper:
